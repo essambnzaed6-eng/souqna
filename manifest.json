@@ -1,7 +1,7 @@
 {
-  "name": "سوقنا - متجرك الإلكتروني",
+  "name": "سوقنا - متجرك الشامل",
   "short_name": "سوقنا",
-  "description": "متجرك الإلكتروني الموثوق - سوقنا",
+  "description": "متجرك الشامل - كل اللي تحتاجه في مكان واحد",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
