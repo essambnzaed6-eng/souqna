@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0f766e">
-<title>سوقنا - متجرك الإلكتروني</title>
+<title>سوقنا - متجرك الشامل</title>
 <link rel="manifest" href="manifest.json">
 <script src="https://unpkg.com/html5-qrcode"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -22,16 +22,21 @@ header p{font-size:.8rem;opacity:.9;margin-top:.25rem}
 .cart-btn{position:relative;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border:none;padding:.6rem 1rem;border-radius:.75rem;font-weight:700;cursor:pointer;font-size:.9rem}
 .cart-btn .badge{position:absolute;top:-6px;left:-6px;background:#ef4444;color:#fff;width:20px;height:20px;border-radius:50%;font-size:.7rem;display:flex;align-items:center;justify-content:center;font-weight:900}
 main{padding:1rem;max-width:1400px;margin:0 auto}
-.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem 0;margin-bottom:1rem}
-.cats button{flex:0 0 auto;padding:.5rem 1rem;background:#ccfbf1;color:#0f766e;border:none;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
-.cats button.active{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff}
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
-.card{background:#fff;border-radius:1rem;padding:.75rem;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.2s;text-align:center}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:.5rem;margin-bottom:1.5rem}
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.75rem .5rem;background:#fff;border:2px solid transparent;border-radius:1rem;cursor:pointer;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cat-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.cat-btn.active{border-color:#0f766e;background:#f0fdfa}
+.cat-btn .icon{font-size:2rem}
+.cat-btn .label{font-size:.75rem;font-weight:700;color:#0f172a;text-align:center}
+.section-title{font-size:1.1rem;font-weight:900;color:#0f766e;margin:1rem 0 .75rem;display:flex;align-items:center;gap:.5rem}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.card{background:#fff;border-radius:1rem;padding:.6rem;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.2s;text-align:center;position:relative}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.card .img{width:100%;height:120px;background:linear-gradient(135deg,#ccfbf1,#99f6e4);border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:.5rem}
-.card h3{font-size:.85rem;font-weight:700;color:#0f172a;margin-bottom:.25rem;line-height:1.4;min-height:2.4em;display:flex;align-items:center;justify-content:center}
-.card .price{font-size:1rem;font-weight:900;color:#0f766e;margin-bottom:.5rem}
-.card button{width:100%;padding:.5rem;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border:none;border-radius:.5rem;font-weight:700;cursor:pointer;font-size:.8rem}
+.card .img{width:100%;height:110px;background:linear-gradient(135deg,#ccfbf1,#99f6e4);border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:.5rem}
+.card .cat-tag{position:absolute;top:.5rem;right:.5rem;background:rgba(15,118,110,.85);color:#fff;font-size:.65rem;padding:.15rem .4rem;border-radius:.4rem;font-weight:700}
+.card h3{font-size:.8rem;font-weight:700;color:#0f172a;margin-bottom:.25rem;line-height:1.3;min-height:2.4em;display:flex;align-items:center;justify-content:center}
+.card .price{font-size:.95rem;font-weight:900;color:#0f766e;margin-bottom:.4rem}
+.card button{width:100%;padding:.45rem;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff;border:none;border-radius:.5rem;font-weight:700;cursor:pointer;font-size:.75rem}
 .card button:disabled{background:#cbd5e1;cursor:not-allowed}
 .btn{padding:.6rem 1rem;border:none;border-radius:.75rem;font-weight:700;cursor:pointer;font-size:.85rem;transition:.2s}
 .btn-primary{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff}
@@ -59,16 +64,15 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -4px 
 footer button{background:none;border:none;color:#0f766e;font-weight:700;cursor:pointer;font-size:.85rem;display:flex;flex-direction:column;align-items:center;gap:.2rem}
 footer button.active{color:#115e59}
 footer button span{font-size:1.3rem}
-.admin-section{background:#fff;border-radius:1rem;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .admin-tabs{display:flex;gap:.5rem;margin-bottom:1rem;overflow-x:auto}
 .admin-tabs button{flex:0 0 auto;padding:.5rem 1rem;background:#e2e8f0;color:#475569;border:none;border-radius:.75rem;font-weight:700;font-size:.85rem;cursor:pointer}
 .admin-tabs button.active{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff}
 .qr-box{text-align:center;padding:1rem;background:#f0fdfa;border-radius:1rem}
-.qr-box canvas,.qr-box img{margin:.5rem auto;display:block}
 @media (max-width:640px){
-  .products{grid-template-columns:repeat(2,1fr);gap:.75rem}
-  .card .img{height:100px;font-size:2.5rem}
+  .products{grid-template-columns:repeat(2,1fr);gap:.5rem}
+  .card .img{height:90px;font-size:2.2rem}
   header h1{font-size:1.25rem}
+  .cats{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -76,7 +80,7 @@ footer button span{font-size:1.3rem}
 
 <header>
   <h1>🛍️ سوقنا</h1>
-  <p>متجرك الإلكتروني الموثوق</p>
+  <p>متجرك الشامل - كل اللي تحتاجه في مكان واحد</p>
 </header>
 
 <div class="topbar">
@@ -89,6 +93,7 @@ footer button span{font-size:1.3rem}
 
 <main>
   <div class="cats" id="categories"></div>
+  <h2 class="section-title" id="sectionTitle">📦 كل المنتجات</h2>
   <div class="products" id="productsGrid"></div>
 </main>
 
@@ -102,21 +107,15 @@ footer button span{font-size:1.3rem}
     <div id="checkoutSection" style="display:none">
       <div id="cartTotal" style="border-top:2px solid #e2e8f0;padding-top:1rem;margin:1rem 0"></div>
       <h3 style="font-size:.95rem;font-weight:700;margin-bottom:.5rem">💳 طريقة الدفع</h3>
-      <div id="payOptions" style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem">
-        <label style="display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700">
-          <input type="radio" name="pay" value="cod" checked style="accent-color:#0f766e"> 💵 كاش عند الاستلام
-        </label>
-        <label style="display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700">
-          <input type="radio" name="pay" value="instapay" style="accent-color:#0f766e"> 📱 إنستا باي
-        </label>
-        <label style="display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700">
-          <input type="radio" name="pay" value="wallet" style="accent-color:#0f766e"> 📲 فودافون كاش
-        </label>
+      <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1rem">
+        <label style="display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700"><input type="radio" name="pay" value="cod" checked style="accent-color:#0f766e"> 💵 كاش عند الاستلام</label>
+        <label style="display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700"><input type="radio" name="pay" value="instapay" style="accent-color:#0f766e"> 📱 إنستا باي</label>
+        <label style="display:flex;align-items:center;gap:.5rem;padding:.6rem;border:1.5px solid #e2e8f0;border-radius:.75rem;cursor:pointer;font-size:.85rem;font-weight:700"><input type="radio" name="pay" value="wallet" style="accent-color:#0f766e"> 📲 فودافون كاش</label>
       </div>
-      <div class="form-group"><label>الاسم *</label><input id="orderName" placeholder="اسمك الكامل"></div>
-      <div class="form-group"><label>الهاتف *</label><input id="orderPhone" type="tel" placeholder="رقم موبايلك"></div>
-      <div class="form-group"><label>العنوان *</label><textarea id="orderAddress" rows="2" placeholder="العنوان بالتفصيل"></textarea></div>
-      <div class="form-group"><label>ملاحظات (اختياري)</label><textarea id="orderNotes" rows="2" placeholder="أي ملاحظات"></textarea></div>
+      <div class="form-group"><label>الاسم *</label><input id="orderName"></div>
+      <div class="form-group"><label>الهاتف *</label><input id="orderPhone" type="tel"></div>
+      <div class="form-group"><label>العنوان *</label><textarea id="orderAddress" rows="2"></textarea></div>
+      <div class="form-group"><label>ملاحظات (اختياري)</label><textarea id="orderNotes" rows="2"></textarea></div>
       <button class="btn btn-success" style="width:100%;padding:.85rem;font-size:1rem" onclick="submitOrder()">✅ إتمام الطلب عبر واتساب</button>
     </div>
     <div id="emptyCartMsg" class="empty">🛒 السلة فارغة</div>
@@ -140,7 +139,7 @@ footer button span{font-size:1.3rem}
 
 <script>
   // ========== DATA ==========
-const STORAGE_KEY = 'souqna_v1';
+const STORAGE_KEY = 'souqna_v2';
 const DEFAULT_WHATSAPP = '201096267959';
 let DB = {
   products: [],
@@ -149,8 +148,8 @@ let DB = {
     storeName: 'سوقنا',
     currency: 'ج.م',
     whatsapp: DEFAULT_WHATSAPP,
-    shippingCost: 20,
-    freeShippingFrom: 200,
+    shippingCost: 25,
+    freeShippingFrom: 300,
     adminPass: 'admin123'
   }
 };
@@ -162,18 +161,70 @@ let isAdmin = false;
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
 function loadDB() {
   const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) { try { DB = JSON.parse(raw); if (!DB.categories) DB.categories = []; } catch(e) { seedData(); } }
-  else { seedData(); }
+  if (raw) {
+    try {
+      DB = JSON.parse(raw);
+      if (!DB.categories) DB.categories = [];
+      if (!DB.settings.adminPass) DB.settings.adminPass = 'admin123';
+    } catch(e) { seedData(); }
+  } else { seedData(); }
 }
 function seedData() {
-  DB.categories = ['مواد غذائية', 'مشروبات', 'سناكس'];
+  DB.categories = ['سوبر ماركت', 'ملابس', 'أحذية', 'إكسسوارات', 'أدوات منزلية', 'إلكترونيات'];
   DB.products = [
-    { id:uid(), name:'شاي ليبتون 250 جم', category:'مواد غذائية', price:60, stock:50, img:'🍵', barcode:'' },
-    { id:uid(), name:'سكر 1 كجم', category:'مواد غذائية', price:35, stock:100, img:'🧂', barcode:'' },
-    { id:uid(), name:'زيت عافية 800 مل', category:'مواد غذائية', price:92, stock:35, img:'🫒', barcode:'' },
-    { id:uid(), name:'بيبسي 330 مل', category:'مشروبات', price:12, stock:150, img:'🥤', barcode:'' },
-    { id:uid(), name:'مياه معدنية 1.5 لتر', category:'مشروبات', price:8, stock:300, img:'💧', barcode:'' },
-    { id:uid(), name:'شيبسي كبير', category:'سناكس', price:12, stock:80, img:'🍟', barcode:'' }
+    // سوبر ماركت (10 منتجات)
+    { id:uid(), name:'شاي ليبتون 250 جم', category:'سوبر ماركت', price:60, stock:50, img:'🍵', barcode:'6201234567890' },
+    { id:uid(), name:'سكر 1 كجم', category:'سوبر ماركت', price:35, stock:100, img:'🧂', barcode:'' },
+    { id:uid(), name:'زيت عافية 800 مل', category:'سوبر ماركت', price:92, stock:35, img:'🫒', barcode:'' },
+    { id:uid(), name:'أرز مصري 1 كجم', category:'سوبر ماركت', price:28, stock:80, img:'🍚', barcode:'' },
+    { id:uid(), name:'مكرونة 400 جم', category:'سوبر ماركت', price:15, stock:120, img:'🍝', barcode:'' },
+    { id:uid(), name:'بيبسي 330 مل', category:'سوبر ماركت', price:12, stock:150, img:'🥤', barcode:'' },
+    { id:uid(), name:'مياه معدنية 1.5 لتر', category:'سوبر ماركت', price:8, stock:300, img:'💧', barcode:'' },
+    { id:uid(), name:'شيبسي كبير', category:'سوبر ماركت', price:12, stock:80, img:'🍟', barcode:'' },
+    { id:uid(), name:'بسكويت شاي', category:'سوبر ماركت', price:15, stock:100, img:'🍪', barcode:'' },
+    { id:uid(), name:'صلصة طماطم 300 جم', category:'سوبر ماركت', price:14, stock:70, img:'🥫', barcode:'' },
+    // ملابس (8 منتجات)
+    { id:uid(), name:'تيشيرت قطن رجالي', category:'ملابس', price:150, stock:25, img:'👕', barcode:'' },
+    { id:uid(), name:'تيشيرت نسائي', category:'ملابس', price:130, stock:20, img:'👚', barcode:'' },
+    { id:uid(), name:'بنطلون جينز رجالي', category:'ملابس', price:350, stock:15, img:'👖', barcode:'' },
+    { id:uid(), name:'فستان صيفي', category:'ملابس', price:400, stock:10, img:'👗', barcode:'' },
+    { id:uid(), name:'جاكيت شتوي', category:'ملابس', price:550, stock:8, img:'🧥', barcode:'' },
+    { id:uid(), name:'قميص رجالي', category:'ملابس', price:220, stock:18, img:'👔', barcode:'' },
+    { id:uid(), name:'بلوزة نسائية', category:'ملابس', price:180, stock:15, img:'👚', barcode:'' },
+    { id:uid(), name:'شورت رياضي', category:'ملابس', price:120, stock:30, img:'🩳', barcode:'' },
+    // أحذية (7 منتجات)
+    { id:uid(), name:'حذاء رياضي رجالي', category:'أحذية', price:450, stock:20, img:'👟', barcode:'' },
+    { id:uid(), name:'حذاء رياضي نسائي', category:'أحذية', price:400, stock:18, img:'👟', barcode:'' },
+    { id:uid(), name:'حذاء كلاسيك رجالي', category:'أحذية', price:600, stock:10, img:'👞', barcode:'' },
+    { id:uid(), name:'حذاء نسائي كعب', category:'أحذية', price:350, stock:12, img:'👠', barcode:'' },
+    { id:uid(), name:'صندل صيفي', category:'أحذية', price:180, stock:25, img:'🩴', barcode:'' },
+    { id:uid(), name:'حذاء أطفال', category:'أحذية', price:200, stock:15, img:'👟', barcode:'' },
+    { id:uid(), name:'بوت شتوي', category:'أحذية', price:550, stock:8, img:'🥾', barcode:'' },
+    // إكسسوارات (7 منتجات)
+    { id:uid(), name:'ساعة يد كلاسيك', category:'إكسسوارات', price:350, stock:15, img:'⌚', barcode:'' },
+    { id:uid(), name:'نظارة شمسية', category:'إكسسوارات', price:200, stock:20, img:'🕶️', barcode:'' },
+    { id:uid(), name:'حقيبة يد نسائية', category:'إكسسوارات', price:280, stock:12, img:'👛', barcode:'' },
+    { id:uid(), name:'محفظة جلد', category:'إكسسوارات', price:120, stock:30, img:'👛', barcode:'' },
+    { id:uid(), name:'سلسلة فضة', category:'إكسسوارات', price:250, stock:10, img:'📿', barcode:'' },
+    { id:uid(), name:'خاتم', category:'إكسسوارات', price:150, stock:20, img:'💍', barcode:'' },
+    { id:uid(), name:'حزام جلد', category:'إكسسوارات', price:180, stock:15, img:'🪢', barcode:'' },
+    // أدوات منزلية (7 منتجات)
+    { id:uid(), name:'طقم أطباق 12 قطعة', category:'أدوات منزلية', price:320, stock:10, img:'🍽️', barcode:'' },
+    { id:uid(), name:'طقم أكواب زجاج', category:'أدوات منزلية', price:120, stock:20, img:'🥛', barcode:'' },
+    { id:uid(), name:'حلة ضغط 5 لتر', category:'أدوات منزلية', price:450, stock:8, img:'🍲', barcode:'' },
+    { id:uid(), name:'مقلاة غير لاصقة', category:'أدوات منزلية', price:200, stock:15, img:'🍳', barcode:'' },
+    { id:uid(), name:'خلاط كهربائي', category:'أدوات منزلية', price:380, stock:12, img:'🥤', barcode:'' },
+    { id:uid(), name:'مكواة بخار', category:'أدوات منزلية', price:250, stock:10, img:'🧺', barcode:'' },
+    { id:uid(), name:'منظم أدراج', category:'أدوات منزلية', price:80, stock:25, img:'🗄️', barcode:'' },
+    // إلكترونيات (8 منتجات)
+    { id:uid(), name:'موبايل سامسونج A15', category:'إلكترونيات', price:5500, stock:5, img:'📱', barcode:'' },
+    { id:uid(), name:'سماعات بلوتوث', category:'إلكترونيات', price:450, stock:20, img:'🎧', barcode:'' },
+    { id:uid(), name:'شاحن سريع 25W', category:'إلكترونيات', price:150, stock:40, img:'🔌', barcode:'' },
+    { id:uid(), name:'باور بانك 10000mAh', category:'إلكترونيات', price:320, stock:15, img:'🔋', barcode:'' },
+    { id:uid(), name:'ماوس لاسلكي', category:'إلكترونيات', price:180, stock:20, img:'🖱️', barcode:'' },
+    { id:uid(), name:'كيبورد ميكانيكي', category:'إلكترونيات', price:650, stock:8, img:'⌨️', barcode:'' },
+    { id:uid(), name:'فلاشة 64GB', category:'إلكترونيات', price:120, stock:30, img:'💾', barcode:'' },
+    { id:uid(), name:'كاميرا ويب', category:'إلكترونيات', price:280, stock:10, img:'📷', barcode:'' }
   ];
   saveDB();
 }
@@ -188,13 +239,38 @@ function toast(msg) {
   setTimeout(() => el.remove(), 2500);
 }
 
-// ========== STORE VIEW ==========
+// Category icons
+const CAT_ICONS = {
+  'سوبر ماركت': '🛒',
+  'ملابس': '👕',
+  'أحذية': '👟',
+  'إكسسوارات': '💍',
+  'أدوات منزلية': '🏠',
+  'إلكترونيات': '📱'
+};
+function getCategoryIcon(cat) { return CAT_ICONS[cat] || '📦'; }
+  // ========== STORE VIEW ==========
 function renderCategories() {
   const div = document.getElementById('categories');
-  div.innerHTML = `<button class="${activeCategory==='all'?'active':''}" onclick="setCategory('all')">📦 الكل</button>` +
-    DB.categories.map(c => `<button class="${activeCategory===c?'active':''}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`).join('');
+  div.innerHTML = `
+    <button class="cat-btn ${activeCategory==='all'?'active':''}" onclick="setCategory('all')">
+      <span class="icon">🏪</span>
+      <span class="label">كل الأقسام</span>
+    </button>
+    ${DB.categories.map(c => `
+      <button class="cat-btn ${activeCategory===c?'active':''}" onclick="setCategory('${esc(c)}')">
+        <span class="icon">${getCategoryIcon(c)}</span>
+        <span class="label">${esc(c)}</span>
+      </button>
+    `).join('')}
+  `;
 }
-function setCategory(cat) { activeCategory = cat; renderCategories(); renderProducts(); }
+function setCategory(cat) {
+  activeCategory = cat;
+  document.getElementById('sectionTitle').textContent = cat === 'all' ? '📦 كل المنتجات' : `${getCategoryIcon(cat)} ${cat}`;
+  renderCategories();
+  renderProducts();
+}
 function renderProducts() {
   let list = DB.products.filter(p => p.stock > 0);
   if (activeCategory !== 'all') list = list.filter(p => p.category === activeCategory);
@@ -203,9 +279,13 @@ function renderProducts() {
     list = list.filter(p => p.name.toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q) || (p.barcode||'').includes(q));
   }
   const grid = document.getElementById('productsGrid');
-  if (list.length === 0) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">🔍 لا توجد منتجات مطابقة</div>'; return; }
+  if (list.length === 0) {
+    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">🔍 لا توجد منتجات مطابقة</div>';
+    return;
+  }
   grid.innerHTML = list.map(p => `
     <div class="card">
+      ${p.category ? `<span class="cat-tag">${getCategoryIcon(p.category)}</span>` : ''}
       <div class="img">${p.img || '📦'}</div>
       <h3>${esc(p.name)}</h3>
       <div class="price">${fmtMoney(p.price)}</div>
@@ -285,7 +365,7 @@ function submitOrder() {
   const address = document.getElementById('orderAddress').value.trim();
   const notes = document.getElementById('orderNotes').value.trim();
   if (!name || !phone || !address) { toast('⚠️ املأ الاسم والهاتف والعنوان'); return; }
-  const pay = document.querySelector('#payOptions input:checked').value;
+  const pay = document.querySelector('input[name="pay"]:checked').value;
   const payLabel = pay === 'cod' ? 'كاش عند الاستلام' : pay === 'instapay' ? 'إنستا باي' : 'فودافون كاش';
   const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
   const shipping = subtotal >= DB.settings.freeShippingFrom ? 0 : DB.settings.shippingCost;
@@ -307,8 +387,8 @@ function submitOrder() {
   window.open(`https://wa.me/${DB.settings.whatsapp}?text=${encoded}`, '_blank');
   cart = []; renderCart(); closeCart();
   toast('✅ تم إرسال الطلب عبر واتساب');
-    }
- // ========== ADMIN ==========
+}
+  // ========== ADMIN ==========
 function openAdmin() {
   if (!isAdmin) {
     const pass = prompt('🔒 اكتب كلمة سر المدير:');
@@ -322,17 +402,17 @@ function closeAdmin() { document.getElementById('adminModal').classList.remove('
 function renderAdmin() {
   document.getElementById('adminContent').innerHTML = `
     <div class="admin-tabs">
-      <button class="active" onclick="adminTab('products')">📦 المنتجات</button>
-      <button onclick="adminTab('categories')">🏷️ التصنيفات</button>
-      <button onclick="adminTab('settings')">⚙️ الإعدادات</button>
+      <button class="active" onclick="adminTab('products', this)">📦 المنتجات</button>
+      <button onclick="adminTab('categories', this)">🏷️ الأقسام</button>
+      <button onclick="adminTab('settings', this)">⚙️ الإعدادات</button>
     </div>
     <div id="adminBody"></div>
   `;
   adminTab('products');
 }
-function adminTab(tab) {
+function adminTab(tab, btn) {
   document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
+  if (btn) btn.classList.add('active');
   if (tab === 'products') renderAdminProducts();
   if (tab === 'categories') renderAdminCategories();
   if (tab === 'settings') renderAdminSettings();
@@ -341,22 +421,24 @@ function adminTab(tab) {
 // ========== ADMIN: PRODUCTS ==========
 function renderAdminProducts() {
   document.getElementById('adminBody').innerHTML = `
-    <button class="btn btn-success" style="margin-bottom:1rem" onclick="openProductForm()">➕ إضافة منتج جديد</button>
-    <button class="btn btn-primary" style="margin-bottom:1rem" onclick="startAdminBarcodeScan()">📷 إضافة بالباركود</button>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
+      <button class="btn btn-success" onclick="openProductForm()">➕ إضافة منتج</button>
+      <button class="btn btn-primary" onclick="startAdminBarcodeScan()">📷 إضافة بالباركود</button>
+    </div>
     <div style="overflow-x:auto">
       <table class="table">
-        <thead><tr><th>المنتج</th><th>التصنيف</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead>
+        <thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>المخزون</th><th>إجراءات</th></tr></thead>
         <tbody>
           ${DB.products.map(p => `
             <tr>
               <td>${esc(p.name)}</td>
-              <td>${esc(p.category || '—')}</td>
+              <td>${p.category ? getCategoryIcon(p.category) + ' ' + esc(p.category) : '—'}</td>
               <td>${fmtMoney(p.price)}</td>
               <td>${p.stock}</td>
               <td>
-                <button class="btn btn-primary" style="padding:.3rem .6rem;font-size:.7rem" onclick="openProductForm('${p.id}')">✏️</button>
-                <button class="btn btn-warning" style="padding:.3rem .6rem;font-size:.7rem" onclick="showQR('${p.id}')">📱</button>
-                <button class="btn btn-danger" style="padding:.3rem .6rem;font-size:.7rem" onclick="deleteProduct('${p.id}')">🗑️</button>
+                <button class="btn btn-primary" style="padding:.3rem .5rem;font-size:.7rem" onclick="openProductForm('${p.id}')">✏️</button>
+                <button class="btn btn-warning" style="padding:.3rem .5rem;font-size:.7rem" onclick="showQR('${p.id}')">📱</button>
+                <button class="btn btn-danger" style="padding:.3rem .5rem;font-size:.7rem" onclick="deleteProduct('${p.id}')">🗑️</button>
               </td>
             </tr>
           `).join('') || '<tr><td colspan="5" class="empty">لا توجد منتجات</td></tr>'}
@@ -367,14 +449,14 @@ function renderAdminProducts() {
 }
 function openProductForm(id=null) {
   const p = id ? DB.products.find(x => x.id === id) : null;
-  const catsOptions = DB.categories.map(c => `<option value="${esc(c)}"${p && p.category === c ? ' selected' : ''}>${esc(c)}</option>`).join('');
+  const catsOptions = DB.categories.map(c => `<option value="${esc(c)}"${p && p.category === c ? ' selected' : ''}>${getCategoryIcon(c)} ${esc(c)}</option>`).join('');
   document.getElementById('adminBody').innerHTML = `
     <h3 style="font-weight:900;margin-bottom:1rem">${p ? '✏️ تعديل منتج' : '➕ منتج جديد'}</h3>
     <div class="form-group"><label>اسم المنتج *</label><input id="pfName" value="${p ? esc(p.name) : ''}"></div>
-    <div class="form-group"><label>التصنيف</label><select id="pfCategory"><option value="">-- بدون تصنيف --</option>${catsOptions}</select></div>
+    <div class="form-group"><label>القسم</label><select id="pfCategory"><option value="">-- بدون قسم --</option>${catsOptions}</select></div>
     <div class="form-group"><label>سعر البيع *</label><input id="pfPrice" type="number" value="${p ? p.price : ''}"></div>
     <div class="form-group"><label>المخزون</label><input id="pfStock" type="number" value="${p ? p.stock : 0}"></div>
-    <div class="form-group"><label>أيقونة (إيموجي)</label><input id="pfImg" value="${p ? esc(p.img||'📦') : '📦'}" placeholder="مثال: 📦 🍵 👕"></div>
+    <div class="form-group"><label>أيقونة (إيموجي)</label><input id="pfImg" value="${p ? esc(p.img||'📦') : '📦'}" placeholder="مثال: 📦 👕 👟 📱"></div>
     <div class="form-group"><label>الباركود</label>
       <div style="display:flex;gap:.5rem">
         <input id="pfBarcode" value="${p ? esc(p.barcode||'') : ''}" placeholder="امسح أو اكتب">
@@ -383,7 +465,7 @@ function openProductForm(id=null) {
     </div>
     <div style="display:flex;gap:.5rem;margin-top:1rem">
       <button class="btn btn-success" style="flex:1" onclick="saveProduct('${id||''}')">💾 حفظ</button>
-      <button class="btn btn-warning" onclick="adminTab('products')">رجوع</button>
+      <button class="btn btn-warning" onclick="renderAdminProducts()">رجوع</button>
     </div>
   `;
 }
@@ -414,40 +496,39 @@ function startAdminBarcodeScan() {
 }
 function scanBarcodeForField(fieldId) {
   openScanModal('fillField_' + fieldId, '📷 مسح الباركود');
-}
+                   }
   // ========== ADMIN: CATEGORIES ==========
 function renderAdminCategories() {
   document.getElementById('adminBody').innerHTML = `
-    <div class="form-group"><label>إضافة تصنيف جديد</label>
+    <div class="form-group"><label>إضافة قسم جديد</label>
       <div style="display:flex;gap:.5rem">
-        <input id="newCat" placeholder="مثال: ملابس، أحذية، إلكترونيات">
-        <button class="btn btn-success" onclick="addCategory()">➕ إضافة</button>
+        <input id="newCat" placeholder="مثال: ألعاب، مستلزمات أطفال...">
+        <button class="btn btn-success" onclick="addCategory()">➕</button>
       </div>
     </div>
-    <h3 style="font-weight:900;margin:1rem 0">🏷️ التصنيفات الحالية</h3>
-    ${DB.categories.length === 0 ? '<p class="empty">لا توجد تصنيفات</p>' :
-      DB.categories.map(c => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem;background:#f8fafc;border-radius:.75rem;margin-bottom:.5rem">
-          <span style="font-weight:700">${esc(c)}</span>
-          <button class="btn btn-danger" style="padding:.3rem .6rem;font-size:.75rem" onclick="deleteCategory('${esc(c)}')">🗑️ حذف</button>
-        </div>
-      `).join('')}
+    <h3 style="font-weight:900;margin:1rem 0">🏷️ الأقسام الحالية</h3>
+    ${DB.categories.map(c => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem;background:#f8fafc;border-radius:.75rem;margin-bottom:.5rem">
+        <span style="font-weight:700">${getCategoryIcon(c)} ${esc(c)}</span>
+        <button class="btn btn-danger" style="padding:.3rem .6rem;font-size:.75rem" onclick="deleteCategory('${esc(c)}')">🗑️</button>
+      </div>
+    `).join('') || '<p class="empty">لا توجد أقسام</p>'}
   `;
 }
 function addCategory() {
   const name = document.getElementById('newCat').value.trim();
-  if (!name) { toast('⚠️ اكتب اسم التصنيف'); return; }
-  if (DB.categories.includes(name)) { toast('⚠️ التصنيف موجود بالفعل'); return; }
+  if (!name) { toast('⚠️ اكتب اسم القسم'); return; }
+  if (DB.categories.includes(name)) { toast('⚠️ القسم موجود بالفعل'); return; }
   DB.categories.push(name);
   saveDB(); renderCategories(); renderAdminCategories();
-  toast('✅ تم إضافة التصنيف');
+  toast('✅ تم إضافة القسم');
 }
 function deleteCategory(cat) {
-  if (!confirm(`حذف تصنيف "${cat}"؟`)) return;
+  if (!confirm(`حذف قسم "${cat}"؟`)) return;
   DB.categories = DB.categories.filter(c => c !== cat);
   DB.products.forEach(p => { if (p.category === cat) p.category = ''; });
   saveDB(); renderCategories(); renderProducts(); renderAdminCategories();
-  toast('🗑️ تم حذف التصنيف');
+  toast('🗑️ تم حذف القسم');
 }
 
 // ========== ADMIN: SETTINGS ==========
@@ -456,13 +537,13 @@ function renderAdminSettings() {
   document.getElementById('adminBody').innerHTML = `
     <div class="form-group"><label>اسم المتجر</label><input id="stName" value="${esc(s.storeName)}"></div>
     <div class="form-group"><label>العملة</label><input id="stCurrency" value="${esc(s.currency)}"></div>
-    <div class="form-group"><label>رقم واتساب (بكود الدولة، مثال: 201096267959)</label><input id="stWhatsapp" value="${esc(s.whatsapp)}"></div>
+    <div class="form-group"><label>رقم واتساب (بكود الدولة)</label><input id="stWhatsapp" value="${esc(s.whatsapp)}"></div>
     <div class="form-group"><label>تكلفة الشحن (${esc(s.currency)})</label><input id="stShipping" type="number" value="${s.shippingCost}"></div>
     <div class="form-group"><label>الشحن مجاني عند (${esc(s.currency)})</label><input id="stFreeShip" type="number" value="${s.freeShippingFrom}"></div>
     <div class="form-group"><label>كلمة سر المدير</label><input id="stPass" value="${esc(s.adminPass)}"></div>
     <button class="btn btn-success" style="width:100%;margin-top:1rem" onclick="saveSettings()">💾 حفظ الإعدادات</button>
     <hr style="margin:1.5rem 0;border:none;border-top:1px solid #e2e8f0">
-    <button class="btn btn-primary" style="width:100%;margin-bottom:.5rem" onclick="exportData()">⬇️ تصدير البيانات (JSON)</button>
+    <button class="btn btn-primary" style="width:100%;margin-bottom:.5rem" onclick="exportData()">⬇️ تصدير البيانات</button>
     <button class="btn btn-danger" style="width:100%" onclick="resetAll()">🗑️ إعادة تعيين كل البيانات</button>
   `;
 }
@@ -513,9 +594,7 @@ function openScanModal(callbackName, title) {
       window._scanner.start(
         { facingMode: "environment" },
         { fps: 10, qrbox: { width: 250, height: 150 } },
-        (decodedText) => {
-          handleScanResult(decodedText);
-        },
+        (decodedText) => handleScanResult(decodedText),
         () => {}
       );
     } catch(e) { toast('❌ ' + e.message); }
@@ -527,22 +606,14 @@ function closeScanModal() {
     catch(e) { window._scanner = null; }
   }
   scannerHandler = null;
-  if (document.getElementById('adminModal').classList.contains('open')) {
-    document.getElementById('adminModal').classList.remove('open');
-  }
+  document.getElementById('adminModal').classList.remove('open');
 }
 function handleScanResult(code) {
   closeScanModal();
   if (!scannerHandler) return;
   if (scannerHandler === 'scanAdminProduct') {
-    // منتج موجود بنفس الباركود؟
     const existing = DB.products.find(p => p.barcode === code);
-    if (existing) {
-      toast('⚠️ المنتج موجود بالفعل');
-      openProductForm(existing.id);
-      return;
-    }
-    // افتح نموذج منتج جديد وعبّي الباركود
+    if (existing) { toast('⚠️ المنتج موجود'); openProductForm(existing.id); return; }
     openProductForm();
     document.getElementById('pfBarcode').value = code;
     toast('✅ باركود: ' + code);
@@ -558,32 +629,30 @@ function handleScanResult(code) {
 function showQR(id) {
   const p = DB.products.find(x => x.id === id);
   if (!p) return;
-  const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency} - ${p.barcode || p.id}`);
+  const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency}`);
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${qrText}`;
-  document.getElementById('adminModal').classList.add('open');
   document.getElementById('adminContent').innerHTML = `
     <div class="modal-header">
       <h2>📱 QR للمنتج</h2>
-      <button class="close-btn" onclick="closeAdmin()">×</button>
+      <button class="close-btn" onclick="renderAdminProducts()">×</button>
     </div>
     <div class="qr-box">
       <h3 style="font-weight:900;margin-bottom:.5rem">${esc(p.name)}</h3>
       <p style="color:#64748b;font-size:.85rem">${fmtMoney(p.price)}</p>
       <img src="${qrUrl}" alt="QR" style="width:250px;height:250px;margin:1rem auto;border-radius:.75rem">
       <button class="btn btn-success" style="width:100%" onclick="printQR('${id}')">🖨️ طباعة الملصق</button>
-      <button class="btn btn-warning" style="width:100%;margin-top:.5rem" onclick="adminTab('products')">رجوع</button>
+      <button class="btn btn-warning" style="width:100%;margin-top:.5rem" onclick="renderAdminProducts()">رجوع</button>
     </div>
   `;
 }
 function printQR(id) {
   const p = DB.products.find(x => x.id === id);
   if (!p) return;
-  const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency} - ${p.barcode || p.id}`);
+  const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency}`);
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${qrText}`;
   const win = window.open('', '_blank');
   win.document.write(`
-    <html dir="rtl">
-    <head><title>ملصق ${p.name}</title>
+    <html dir="rtl"><head><title>ملصق ${p.name}</title>
     <style>body{font-family:Arial;text-align:center;padding:20px}h2{margin:5px 0}p{margin:5px 0;color:#555}img{width:200px;height:200px;margin:10px}</style>
     </head><body>
       <h2>${esc(p.name)}</h2>
@@ -593,7 +662,7 @@ function printQR(id) {
     </body></html>
   `);
   win.document.close();
-}
+                                                                                 }
   // ========== NAVIGATION ==========
 function showStore() {
   closeAdmin();
@@ -606,10 +675,14 @@ function showStore() {
 // ========== INIT ==========
 loadDB();
 document.querySelector('header h1').textContent = '🛍️ ' + DB.settings.storeName;
+document.querySelector('header p').textContent = 'متجرك الشامل - كل اللي تحتاجه في مكان واحد';
 renderCategories();
 renderProducts();
 renderCart();
-document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; renderProducts(); };
+document.getElementById('searchInput').oninput = (e) => {
+  searchQuery = e.target.value;
+  renderProducts();
+};
 
 // ========== SERVICE WORKER ==========
 if ('serviceWorker' in navigator) {
