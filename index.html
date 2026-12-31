@@ -33,6 +33,8 @@ main{padding:1rem;max-width:1400px;margin:0 auto}
 .card{background:#fff;border-radius:1rem;padding:.6rem;box-shadow:0 1px 3px rgba(0,0,0,.08);transition:.2s;text-align:center;position:relative}
 .card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .card .img{width:100%;height:110px;background:linear-gradient(135deg,#ccfbf1,#99f6e4);border-radius:.75rem;display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:.5rem}
+.card .img-real{width:100%;height:110px;border-radius:.75rem;overflow:hidden;margin-bottom:.5rem}
+.card .img-real img{width:100%;height:100%;object-fit:cover}
 .card .cat-tag{position:absolute;top:.5rem;right:.5rem;background:rgba(15,118,110,.85);color:#fff;font-size:.65rem;padding:.15rem .4rem;border-radius:.4rem;font-weight:700}
 .card h3{font-size:.8rem;font-weight:700;color:#0f172a;margin-bottom:.25rem;line-height:1.3;min-height:2.4em;display:flex;align-items:center;justify-content:center}
 .card .price{font-size:.95rem;font-weight:900;color:#0f766e;margin-bottom:.4rem}
@@ -40,7 +42,6 @@ main{padding:1rem;max-width:1400px;margin:0 auto}
 .card button:disabled{background:#cbd5e1;cursor:not-allowed}
 .btn{padding:.6rem 1rem;border:none;border-radius:.75rem;font-weight:700;cursor:pointer;font-size:.85rem;transition:.2s}
 .btn-primary{background:linear-gradient(135deg,#0f766e,#115e59);color:#fff}
-.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,118,110,.3)}
 .btn-success{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
 .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff}
 .btn-warning{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
@@ -70,7 +71,8 @@ footer button span{font-size:1.3rem}
 .qr-box{text-align:center;padding:1rem;background:#f0fdfa;border-radius:1rem}
 @media (max-width:640px){
   .products{grid-template-columns:repeat(2,1fr);gap:.5rem}
-  .card .img{height:90px;font-size:2.2rem}
+  .card .img,.card .img-real{height:90px}
+  .card .img{font-size:2.2rem}
   header h1{font-size:1.25rem}
   .cats{grid-template-columns:repeat(3,1fr)}
 }
@@ -140,14 +142,13 @@ footer button span{font-size:1.3rem}
 <script>
   // ========== DATA ==========
 const STORAGE_KEY = 'souqna_v2';
-const DEFAULT_WHATSAPP = '201096267959';
 let DB = {
   products: [],
   categories: [],
   settings: {
     storeName: 'سوقنا',
     currency: 'ج.م',
-    whatsapp: DEFAULT_WHATSAPP,
+    whatsapp: '201096267959',
     shippingCost: 25,
     freeShippingFrom: 300,
     adminPass: 'admin123'
@@ -172,7 +173,6 @@ function loadDB() {
 function seedData() {
   DB.categories = ['سوبر ماركت', 'ملابس', 'أحذية', 'إكسسوارات', 'أدوات منزلية', 'إلكترونيات'];
   DB.products = [
-    // سوبر ماركت (10 منتجات)
     { id:uid(), name:'شاي ليبتون 250 جم', category:'سوبر ماركت', price:60, stock:50, img:'🍵', barcode:'6201234567890' },
     { id:uid(), name:'سكر 1 كجم', category:'سوبر ماركت', price:35, stock:100, img:'🧂', barcode:'' },
     { id:uid(), name:'زيت عافية 800 مل', category:'سوبر ماركت', price:92, stock:35, img:'🫒', barcode:'' },
@@ -183,7 +183,6 @@ function seedData() {
     { id:uid(), name:'شيبسي كبير', category:'سوبر ماركت', price:12, stock:80, img:'🍟', barcode:'' },
     { id:uid(), name:'بسكويت شاي', category:'سوبر ماركت', price:15, stock:100, img:'🍪', barcode:'' },
     { id:uid(), name:'صلصة طماطم 300 جم', category:'سوبر ماركت', price:14, stock:70, img:'🥫', barcode:'' },
-    // ملابس (8 منتجات)
     { id:uid(), name:'تيشيرت قطن رجالي', category:'ملابس', price:150, stock:25, img:'👕', barcode:'' },
     { id:uid(), name:'تيشيرت نسائي', category:'ملابس', price:130, stock:20, img:'👚', barcode:'' },
     { id:uid(), name:'بنطلون جينز رجالي', category:'ملابس', price:350, stock:15, img:'👖', barcode:'' },
@@ -192,7 +191,6 @@ function seedData() {
     { id:uid(), name:'قميص رجالي', category:'ملابس', price:220, stock:18, img:'👔', barcode:'' },
     { id:uid(), name:'بلوزة نسائية', category:'ملابس', price:180, stock:15, img:'👚', barcode:'' },
     { id:uid(), name:'شورت رياضي', category:'ملابس', price:120, stock:30, img:'🩳', barcode:'' },
-    // أحذية (7 منتجات)
     { id:uid(), name:'حذاء رياضي رجالي', category:'أحذية', price:450, stock:20, img:'👟', barcode:'' },
     { id:uid(), name:'حذاء رياضي نسائي', category:'أحذية', price:400, stock:18, img:'👟', barcode:'' },
     { id:uid(), name:'حذاء كلاسيك رجالي', category:'أحذية', price:600, stock:10, img:'👞', barcode:'' },
@@ -200,7 +198,6 @@ function seedData() {
     { id:uid(), name:'صندل صيفي', category:'أحذية', price:180, stock:25, img:'🩴', barcode:'' },
     { id:uid(), name:'حذاء أطفال', category:'أحذية', price:200, stock:15, img:'👟', barcode:'' },
     { id:uid(), name:'بوت شتوي', category:'أحذية', price:550, stock:8, img:'🥾', barcode:'' },
-    // إكسسوارات (7 منتجات)
     { id:uid(), name:'ساعة يد كلاسيك', category:'إكسسوارات', price:350, stock:15, img:'⌚', barcode:'' },
     { id:uid(), name:'نظارة شمسية', category:'إكسسوارات', price:200, stock:20, img:'🕶️', barcode:'' },
     { id:uid(), name:'حقيبة يد نسائية', category:'إكسسوارات', price:280, stock:12, img:'👛', barcode:'' },
@@ -208,7 +205,6 @@ function seedData() {
     { id:uid(), name:'سلسلة فضة', category:'إكسسوارات', price:250, stock:10, img:'📿', barcode:'' },
     { id:uid(), name:'خاتم', category:'إكسسوارات', price:150, stock:20, img:'💍', barcode:'' },
     { id:uid(), name:'حزام جلد', category:'إكسسوارات', price:180, stock:15, img:'🪢', barcode:'' },
-    // أدوات منزلية (7 منتجات)
     { id:uid(), name:'طقم أطباق 12 قطعة', category:'أدوات منزلية', price:320, stock:10, img:'🍽️', barcode:'' },
     { id:uid(), name:'طقم أكواب زجاج', category:'أدوات منزلية', price:120, stock:20, img:'🥛', barcode:'' },
     { id:uid(), name:'حلة ضغط 5 لتر', category:'أدوات منزلية', price:450, stock:8, img:'🍲', barcode:'' },
@@ -216,7 +212,6 @@ function seedData() {
     { id:uid(), name:'خلاط كهربائي', category:'أدوات منزلية', price:380, stock:12, img:'🥤', barcode:'' },
     { id:uid(), name:'مكواة بخار', category:'أدوات منزلية', price:250, stock:10, img:'🧺', barcode:'' },
     { id:uid(), name:'منظم أدراج', category:'أدوات منزلية', price:80, stock:25, img:'🗄️', barcode:'' },
-    // إلكترونيات (8 منتجات)
     { id:uid(), name:'موبايل سامسونج A15', category:'إلكترونيات', price:5500, stock:5, img:'📱', barcode:'' },
     { id:uid(), name:'سماعات بلوتوث', category:'إلكترونيات', price:450, stock:20, img:'🎧', barcode:'' },
     { id:uid(), name:'شاحن سريع 25W', category:'إلكترونيات', price:150, stock:40, img:'🔌', barcode:'' },
@@ -231,62 +226,31 @@ function seedData() {
 function uid() { return 'id_' + Math.random().toString(36).substr(2,9) + Date.now().toString(36); }
 function fmtMoney(n) { return Number(n||0).toFixed(2) + ' ' + DB.settings.currency; }
 function esc(s) { return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
-function toast(msg) {
-  const el = document.createElement('div');
-  el.className = 'toast';
-  el.textContent = msg;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2500);
-}
-
-// Category icons
-const CAT_ICONS = {
-  'سوبر ماركت': '🛒',
-  'ملابس': '👕',
-  'أحذية': '👟',
-  'إكسسوارات': '💍',
-  'أدوات منزلية': '🏠',
-  'إلكترونيات': '📱'
-};
+function toast(msg) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 2500); }
+const CAT_ICONS = { 'سوبر ماركت': '🛒', 'ملابس': '👕', 'أحذية': '👟', 'إكسسوارات': '💍', 'أدوات منزلية': '🏠', 'إلكترونيات': '📱' };
 function getCategoryIcon(cat) { return CAT_ICONS[cat] || '📦'; }
-  // ========== STORE VIEW ==========
+
+// ========== STORE VIEW ==========
 function renderCategories() {
   const div = document.getElementById('categories');
-  div.innerHTML = `
-    <button class="cat-btn ${activeCategory==='all'?'active':''}" onclick="setCategory('all')">
-      <span class="icon">🏪</span>
-      <span class="label">كل الأقسام</span>
-    </button>
-    ${DB.categories.map(c => `
-      <button class="cat-btn ${activeCategory===c?'active':''}" onclick="setCategory('${esc(c)}')">
-        <span class="icon">${getCategoryIcon(c)}</span>
-        <span class="label">${esc(c)}</span>
-      </button>
-    `).join('')}
-  `;
+  div.innerHTML = `<button class="cat-btn ${activeCategory==='all'?'active':''}" onclick="setCategory('all')"><span class="icon">🏪</span><span class="label">كل الأقسام</span></button>` +
+    DB.categories.map(c => `<button class="cat-btn ${activeCategory===c?'active':''}" onclick="setCategory('${esc(c)}')"><span class="icon">${getCategoryIcon(c)}</span><span class="label">${esc(c)}</span></button>`).join('');
 }
 function setCategory(cat) {
   activeCategory = cat;
   document.getElementById('sectionTitle').textContent = cat === 'all' ? '📦 كل المنتجات' : `${getCategoryIcon(cat)} ${cat}`;
-  renderCategories();
-  renderProducts();
+  renderCategories(); renderProducts();
 }
 function renderProducts() {
   let list = DB.products.filter(p => p.stock > 0);
   if (activeCategory !== 'all') list = list.filter(p => p.category === activeCategory);
-  if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    list = list.filter(p => p.name.toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q) || (p.barcode||'').includes(q));
-  }
+  if (searchQuery) { const q = searchQuery.toLowerCase(); list = list.filter(p => p.name.toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q) || (p.barcode||'').includes(q)); }
   const grid = document.getElementById('productsGrid');
-  if (list.length === 0) {
-    grid.innerHTML = '<div class="empty" style="grid-column:1/-1">🔍 لا توجد منتجات مطابقة</div>';
-    return;
-  }
+  if (list.length === 0) { grid.innerHTML = '<div class="empty" style="grid-column:1/-1">🔍 لا توجد منتجات مطابقة</div>'; return; }
   grid.innerHTML = list.map(p => `
     <div class="card">
       ${p.category ? `<span class="cat-tag">${getCategoryIcon(p.category)}</span>` : ''}
-      <div class="img">${p.img || '📦'}</div>
+      ${p.imageData ? `<div class="img-real"><img src="${p.imageData}"></div>` : `<div class="img">${p.img || '📦'}</div>`}
       <h3>${esc(p.name)}</h3>
       <div class="price">${fmtMoney(p.price)}</div>
       <button onclick="addToCart('${p.id}')">➕ أضف للسلة</button>
@@ -299,14 +263,9 @@ function addToCart(id) {
   const p = DB.products.find(x => x.id === id);
   if (!p || p.stock <= 0) { toast('⚠️ المنتج غير متوفر'); return; }
   const item = cart.find(c => c.productId === id);
-  if (item) {
-    if (item.qty >= p.stock) { toast('⚠️ الكمية المتاحة لا تكفي'); return; }
-    item.qty++;
-  } else {
-    cart.push({ productId: id, name: p.name, price: p.price, qty: 1, img: p.img });
-  }
-  renderCart();
-  toast('✅ أضيف للسلة');
+  if (item) { if (item.qty >= p.stock) { toast('⚠️ الكمية المتاحة لا تكفي'); return; } item.qty++; }
+  else { cart.push({ productId: id, name: p.name, price: p.price, qty: 1, img: p.img }); }
+  renderCart(); toast('✅ أضيف للسلة');
 }
 function renderCart() {
   const count = cart.reduce((s,c) => s + c.qty, 0);
@@ -314,50 +273,29 @@ function renderCart() {
   const itemsDiv = document.getElementById('cartItems');
   const checkoutSection = document.getElementById('checkoutSection');
   const emptyMsg = document.getElementById('emptyCartMsg');
-  if (cart.length === 0) {
-    itemsDiv.innerHTML = '';
-    checkoutSection.style.display = 'none';
-    emptyMsg.style.display = 'block';
-    return;
-  }
-  emptyMsg.style.display = 'none';
-  checkoutSection.style.display = 'block';
+  if (cart.length === 0) { itemsDiv.innerHTML = ''; checkoutSection.style.display = 'none'; emptyMsg.style.display = 'block'; return; }
+  emptyMsg.style.display = 'none'; checkoutSection.style.display = 'block';
   itemsDiv.innerHTML = cart.map((c, i) => `
     <div style="display:flex;align-items:center;gap:.5rem;background:#f8fafc;padding:.6rem;border-radius:.75rem;margin-bottom:.5rem">
       <div style="width:40px;height:40px;font-size:1.5rem;border-radius:.5rem;background:#ccfbf1;display:flex;align-items:center;justify-content:center">${c.img || '📦'}</div>
-      <div style="flex:1;min-width:0">
-        <h4 style="font-size:.85rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</h4>
-        <p style="font-size:.75rem;color:#64748b">${fmtMoney(c.price)} × ${c.qty}</p>
-      </div>
+      <div style="flex:1;min-width:0"><h4 style="font-size:.85rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.name)}</h4><p style="font-size:.75rem;color:#64748b">${fmtMoney(c.price)} × ${c.qty}</p></div>
       <div style="display:flex;align-items:center;gap:.3rem">
         <button onclick="decQty(${i})" style="width:26px;height:26px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer">−</button>
         <span style="font-size:.85rem;font-weight:700;min-width:20px;text-align:center">${c.qty}</span>
         <button onclick="incQty(${i})" style="width:26px;height:26px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer">+</button>
       </div>
       <button onclick="removeItem(${i})" style="background:#fee2e2;color:#991b1b;border:none;width:26px;height:26px;border-radius:6px;cursor:pointer;font-weight:700">×</button>
-    </div>
-  `).join('');
+    </div>`).join('');
   const subtotal = cart.reduce((s,c) => s + c.price * c.qty, 0);
   const shipping = subtotal >= DB.settings.freeShippingFrom ? 0 : DB.settings.shippingCost;
   const total = subtotal + shipping;
-  document.getElementById('cartTotal').innerHTML = `
-    <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem"><span>المجموع الفرعي</span><span>${fmtMoney(subtotal)}</span></div>
-    <div style="display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem"><span>الشحن</span><span>${shipping === 0 ? '🎉 مجاني' : fmtMoney(shipping)}</span></div>
-    <div style="display:flex;justify-content:space-between;font-size:1.2rem;font-weight:900;color:#0f766e"><span>الإجمالي</span><span>${fmtMoney(total)}</span></div>
-  `;
+  document.getElementById('cartTotal').innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem"><span>المجموع الفرعي</span><span>${fmtMoney(subtotal)}</span></div><div style="display:flex;justify-content:space-between;margin-bottom:.5rem;font-size:.9rem"><span>الشحن</span><span>${shipping === 0 ? '🎉 مجاني' : fmtMoney(shipping)}</span></div><div style="display:flex;justify-content:space-between;font-size:1.2rem;font-weight:900;color:#0f766e"><span>الإجمالي</span><span>${fmtMoney(total)}</span></div>`;
 }
-function incQty(i) {
-  const c = cart[i];
-  const p = DB.products.find(x => x.id === c.productId);
-  if (c.qty >= p.stock) { toast('⚠️ الكمية لا تكفي'); return; }
-  c.qty++; renderCart();
-}
+function incQty(i) { const c = cart[i]; const p = DB.products.find(x => x.id === c.productId); if (c.qty >= p.stock) { toast('⚠️ الكمية لا تكفي'); return; } c.qty++; renderCart(); }
 function decQty(i) { if (cart[i].qty > 1) cart[i].qty--; else cart.splice(i,1); renderCart(); }
 function removeItem(i) { cart.splice(i,1); renderCart(); }
 function openCart() { document.getElementById('cartModal').classList.add('open'); renderCart(); }
 function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
-
-// ========== CHECKOUT ==========
 function submitOrder() {
   if (cart.length === 0) { toast('⚠️ السلة فارغة'); return; }
   const name = document.getElementById('orderName').value.trim();
@@ -371,23 +309,14 @@ function submitOrder() {
   const shipping = subtotal >= DB.settings.freeShippingFrom ? 0 : DB.settings.shippingCost;
   const total = subtotal + shipping;
   const orderId = 'ORD-' + Date.now().toString().slice(-6);
-  let msg = `🛒 *طلب جديد #${orderId}*\n\n`;
-  msg += `👤 *العميل:* ${name}\n`;
-  msg += `📱 *الهاتف:* ${phone}\n`;
-  msg += `📍 *العنوان:* ${address}\n`;
+  let msg = `🛒 *طلب جديد #${orderId}*\n\n👤 *العميل:* ${name}\n📱 *الهاتف:* ${phone}\n📍 *العنوان:* ${address}\n`;
   if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
   msg += `\n📦 *المنتجات:*\n`;
   cart.forEach(c => { msg += `• ${c.name} × ${c.qty} = ${fmtMoney(c.price*c.qty)}\n`; });
-  msg += `\nالمجموع الفرعي: ${fmtMoney(subtotal)}\n`;
-  msg += `الشحن: ${shipping === 0 ? 'مجاني 🎉' : fmtMoney(shipping)}\n`;
-  msg += `*الإجمالي: ${fmtMoney(total)}*\n`;
-  msg += `💳 *طريقة الدفع:* ${payLabel}\n\n`;
-  msg += `شكراً لتسوقكم من ${DB.settings.storeName} 🌹`;
-  const encoded = encodeURIComponent(msg);
-  window.open(`https://wa.me/${DB.settings.whatsapp}?text=${encoded}`, '_blank');
-  cart = []; renderCart(); closeCart();
-  toast('✅ تم إرسال الطلب عبر واتساب');
-}
+  msg += `\nالمجموع الفرعي: ${fmtMoney(subtotal)}\nالشحن: ${shipping === 0 ? 'مجاني 🎉' : fmtMoney(shipping)}\n*الإجمالي: ${fmtMoney(total)}*\n💳 *طريقة الدفع:* ${payLabel}\n\nشكراً لتسوقكم من ${DB.settings.storeName} 🌹`;
+  window.open(`https://wa.me/${DB.settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+  cart = []; renderCart(); closeCart(); toast('✅ تم إرسال الطلب');
+
   // ========== ADMIN ==========
 function openAdmin() {
   if (!isAdmin) {
@@ -408,7 +337,7 @@ function renderAdmin() {
     </div>
     <div id="adminBody"></div>
   `;
-  adminTab('products');
+  adminTab('products', document.querySelector('.admin-tabs button'));
 }
 function adminTab(tab, btn) {
   document.querySelectorAll('.admin-tabs button').forEach(b => b.classList.remove('active'));
@@ -431,7 +360,10 @@ function renderAdminProducts() {
         <tbody>
           ${DB.products.map(p => `
             <tr>
-              <td>${esc(p.name)}</td>
+              <td style="display:flex;align-items:center;gap:.5rem">
+                ${p.imageData ? `<img src="${p.imageData}" style="width:32px;height:32px;border-radius:6px;object-fit:cover">` : `<span style="font-size:1.2rem">${p.img||'📦'}</span>`}
+                <span>${esc(p.name)}</span>
+              </td>
               <td>${p.category ? getCategoryIcon(p.category) + ' ' + esc(p.category) : '—'}</td>
               <td>${fmtMoney(p.price)}</td>
               <td>${p.stock}</td>
@@ -456,18 +388,49 @@ function openProductForm(id=null) {
     <div class="form-group"><label>القسم</label><select id="pfCategory"><option value="">-- بدون قسم --</option>${catsOptions}</select></div>
     <div class="form-group"><label>سعر البيع *</label><input id="pfPrice" type="number" value="${p ? p.price : ''}"></div>
     <div class="form-group"><label>المخزون</label><input id="pfStock" type="number" value="${p ? p.stock : 0}"></div>
-    <div class="form-group"><label>أيقونة (إيموجي)</label><input id="pfImg" value="${p ? esc(p.img||'📦') : '📦'}" placeholder="مثال: 📦 👕 👟 📱"></div>
+    <div class="form-group"><label>أيقونة (إيموجي - بديل عن الصورة)</label><input id="pfImg" value="${p ? esc(p.img||'📦') : '📦'}" placeholder="مثال: 📦 👕 👟 📱"></div>
     <div class="form-group"><label>الباركود</label>
       <div style="display:flex;gap:.5rem">
         <input id="pfBarcode" value="${p ? esc(p.barcode||'') : ''}" placeholder="امسح أو اكتب">
         <button class="btn btn-primary" onclick="scanBarcodeForField('pfBarcode')">📷</button>
       </div>
     </div>
+    <div class="form-group"><label>صورة المنتج (اختياري)</label>
+      <input type="file" id="pfImageFile" accept="image/*" onchange="handleProductImage(this)" style="padding:.5rem;border:1.5px solid #e2e8f0;border-radius:.75rem;width:100%;background:#fff">
+      <div id="pfImagePreview" style="margin-top:.5rem"></div>
+    </div>
     <div style="display:flex;gap:.5rem;margin-top:1rem">
       <button class="btn btn-success" style="flex:1" onclick="saveProduct('${id||''}')">💾 حفظ</button>
       <button class="btn btn-warning" onclick="renderAdminProducts()">رجوع</button>
     </div>
   `;
+  if (p && p.imageData) {
+    setTimeout(() => {
+      const preview = document.getElementById('pfImagePreview');
+      if (preview) preview.innerHTML = `<img src="${p.imageData}" style="width:100%;max-height:150px;object-fit:cover;border-radius:.5rem"><input type="hidden" id="pfImageData" value="${p.imageData}">`;
+    }, 50);
+  }
+}
+function handleProductImage(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 400;
+      const scale = maxW / img.width;
+      canvas.width = maxW;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressed = canvas.toDataURL('image/jpeg', 0.7);
+      document.getElementById('pfImagePreview').innerHTML = `<img src="${compressed}" style="width:100%;max-height:150px;object-fit:cover;border-radius:.5rem"><input type="hidden" id="pfImageData" value="${compressed}">`;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 function saveProduct(id) {
   const name = document.getElementById('pfName').value.trim();
@@ -478,7 +441,8 @@ function saveProduct(id) {
     category: document.getElementById('pfCategory').value,
     stock: Number(document.getElementById('pfStock').value) || 0,
     img: document.getElementById('pfImg').value.trim() || '📦',
-    barcode: document.getElementById('pfBarcode').value.trim()
+    barcode: document.getElementById('pfBarcode').value.trim(),
+    imageData: document.getElementById('pfImageData')?.value || (id && DB.products.find(x=>x.id===id)?.imageData) || ''
   };
   if (id) Object.assign(DB.products.find(x => x.id === id), data);
   else DB.products.push({ id: uid(), ...data });
@@ -491,13 +455,10 @@ function deleteProduct(id) {
   saveDB(); renderProducts(); renderAdminProducts();
   toast('🗑️ تم الحذف');
 }
-function startAdminBarcodeScan() {
-  openScanModal('scanAdminProduct', '📷 إضافة منتج بالباركود');
-}
-function scanBarcodeForField(fieldId) {
-  openScanModal('fillField_' + fieldId, '📷 مسح الباركود');
-                   }
-  // ========== ADMIN: CATEGORIES ==========
+function startAdminBarcodeScan() { openScanModal('scanAdminProduct', '📷 إضافة منتج بالباركود'); }
+function scanBarcodeForField(fieldId) { openScanModal('fillField_' + fieldId, '📷 مسح الباركود'); }
+
+// ========== ADMIN: CATEGORIES ==========
 function renderAdminCategories() {
   document.getElementById('adminBody').innerHTML = `
     <div class="form-group"><label>إضافة قسم جديد</label>
@@ -507,20 +468,14 @@ function renderAdminCategories() {
       </div>
     </div>
     <h3 style="font-weight:900;margin:1rem 0">🏷️ الأقسام الحالية</h3>
-    ${DB.categories.map(c => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem;background:#f8fafc;border-radius:.75rem;margin-bottom:.5rem">
-        <span style="font-weight:700">${getCategoryIcon(c)} ${esc(c)}</span>
-        <button class="btn btn-danger" style="padding:.3rem .6rem;font-size:.75rem" onclick="deleteCategory('${esc(c)}')">🗑️</button>
-      </div>
-    `).join('') || '<p class="empty">لا توجد أقسام</p>'}
+    ${DB.categories.map(c => `<div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem;background:#f8fafc;border-radius:.75rem;margin-bottom:.5rem"><span style="font-weight:700">${getCategoryIcon(c)} ${esc(c)}</span><button class="btn btn-danger" style="padding:.3rem .6rem;font-size:.75rem" onclick="deleteCategory('${esc(c)}')">🗑️</button></div>`).join('') || '<p class="empty">لا توجد أقسام</p>'}
   `;
 }
 function addCategory() {
   const name = document.getElementById('newCat').value.trim();
   if (!name) { toast('⚠️ اكتب اسم القسم'); return; }
-  if (DB.categories.includes(name)) { toast('⚠️ القسم موجود بالفعل'); return; }
-  DB.categories.push(name);
-  saveDB(); renderCategories(); renderAdminCategories();
+  if (DB.categories.includes(name)) { toast('⚠️ القسم موجود'); return; }
+  DB.categories.push(name); saveDB(); renderCategories(); renderAdminCategories();
   toast('✅ تم إضافة القسم');
 }
 function deleteCategory(cat) {
@@ -554,59 +509,36 @@ function saveSettings() {
   DB.settings.shippingCost = Number(document.getElementById('stShipping').value) || 0;
   DB.settings.freeShippingFrom = Number(document.getElementById('stFreeShip').value) || 0;
   DB.settings.adminPass = document.getElementById('stPass').value.trim() || 'admin123';
-  saveDB();
-  document.querySelector('header h1').textContent = '🛍️ ' + DB.settings.storeName;
+  saveDB(); document.querySelector('header h1').textContent = '🛍️ ' + DB.settings.storeName;
   toast('✅ تم حفظ الإعدادات');
 }
 function exportData() {
   const blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `souqna-backup-${new Date().toISOString().split('T')[0]}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = `souqna-backup-${new Date().toISOString().split('T')[0]}.json`; a.click(); URL.revokeObjectURL(url);
   toast('⬇️ تم التصدير');
 }
 function resetAll() {
   if (!confirm('⚠️ سيتم حذف كل البيانات. متأكد؟')) return;
-  localStorage.removeItem(STORAGE_KEY);
-  location.reload();
+  localStorage.removeItem(STORAGE_KEY); location.reload();
 }
 
 // ========== BARCODE SCANNER ==========
 let scannerHandler = null;
 function openScanModal(callbackName, title) {
   document.getElementById('adminModal').classList.add('open');
-  document.getElementById('adminContent').innerHTML = `
-    <div class="modal-header">
-      <h2>${title}</h2>
-      <button class="close-btn" onclick="closeScanModal()">×</button>
-    </div>
-    <div id="scanReader" style="width:100%;border-radius:1rem;overflow:hidden"></div>
-    <p style="text-align:center;font-size:.8rem;color:#64748b;margin:.5rem 0">وجّه الكاميرا نحو الباركود</p>
-    <button class="btn btn-danger" style="width:100%" onclick="closeScanModal()">إلغاء</button>
-  `;
+  document.getElementById('adminContent').innerHTML = `<div class="modal-header"><h2>${title}</h2><button class="close-btn" onclick="closeScanModal()">×</button></div><div id="scanReader" style="width:100%;border-radius:1rem;overflow:hidden"></div><p style="text-align:center;font-size:.8rem;color:#64748b;margin:.5rem 0">وجّه الكاميرا نحو الباركود</p><button class="btn btn-danger" style="width:100%" onclick="closeScanModal()">إلغاء</button>`;
   scannerHandler = callbackName;
   setTimeout(() => {
     try {
       window._scanner = new Html5Qrcode("scanReader");
-      window._scanner.start(
-        { facingMode: "environment" },
-        { fps: 10, qrbox: { width: 250, height: 150 } },
-        (decodedText) => handleScanResult(decodedText),
-        () => {}
-      );
+      window._scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 150 } }, (decodedText) => handleScanResult(decodedText), () => {});
     } catch(e) { toast('❌ ' + e.message); }
   }, 300);
 }
 function closeScanModal() {
-  if (window._scanner) {
-    try { window._scanner.stop().then(() => { window._scanner.clear(); window._scanner = null; }); }
-    catch(e) { window._scanner = null; }
-  }
-  scannerHandler = null;
-  document.getElementById('adminModal').classList.remove('open');
+  if (window._scanner) { try { window._scanner.stop().then(() => { window._scanner.clear(); window._scanner = null; }); } catch(e) { window._scanner = null; } }
+  scannerHandler = null; document.getElementById('adminModal').classList.remove('open');
 }
 function handleScanResult(code) {
   closeScanModal();
@@ -614,9 +546,7 @@ function handleScanResult(code) {
   if (scannerHandler === 'scanAdminProduct') {
     const existing = DB.products.find(p => p.barcode === code);
     if (existing) { toast('⚠️ المنتج موجود'); openProductForm(existing.id); return; }
-    openProductForm();
-    document.getElementById('pfBarcode').value = code;
-    toast('✅ باركود: ' + code);
+    openProductForm(); document.getElementById('pfBarcode').value = code; toast('✅ باركود: ' + code);
   } else if (scannerHandler.startsWith('fillField_')) {
     const fieldId = scannerHandler.replace('fillField_', '');
     const field = document.getElementById(fieldId);
@@ -627,68 +557,35 @@ function handleScanResult(code) {
 
 // ========== QR CODE ==========
 function showQR(id) {
-  const p = DB.products.find(x => x.id === id);
-  if (!p) return;
+  const p = DB.products.find(x => x.id === id); if (!p) return;
   const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency}`);
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${qrText}`;
-  document.getElementById('adminContent').innerHTML = `
-    <div class="modal-header">
-      <h2>📱 QR للمنتج</h2>
-      <button class="close-btn" onclick="renderAdminProducts()">×</button>
-    </div>
-    <div class="qr-box">
-      <h3 style="font-weight:900;margin-bottom:.5rem">${esc(p.name)}</h3>
-      <p style="color:#64748b;font-size:.85rem">${fmtMoney(p.price)}</p>
-      <img src="${qrUrl}" alt="QR" style="width:250px;height:250px;margin:1rem auto;border-radius:.75rem">
-      <button class="btn btn-success" style="width:100%" onclick="printQR('${id}')">🖨️ طباعة الملصق</button>
-      <button class="btn btn-warning" style="width:100%;margin-top:.5rem" onclick="renderAdminProducts()">رجوع</button>
-    </div>
-  `;
+  document.getElementById('adminContent').innerHTML = `<div class="modal-header"><h2>📱 QR للمنتج</h2><button class="close-btn" onclick="renderAdminProducts()">×</button></div><div class="qr-box"><h3 style="font-weight:900;margin-bottom:.5rem">${esc(p.name)}</h3><p style="color:#64748b;font-size:.85rem">${fmtMoney(p.price)}</p><img src="${qrUrl}" alt="QR" style="width:250px;height:250px;margin:1rem auto;border-radius:.75rem"><button class="btn btn-success" style="width:100%" onclick="printQR('${id}')">🖨️ طباعة الملصق</button><button class="btn btn-warning" style="width:100%;margin-top:.5rem" onclick="renderAdminProducts()">رجوع</button></div>`;
 }
 function printQR(id) {
-  const p = DB.products.find(x => x.id === id);
-  if (!p) return;
+  const p = DB.products.find(x => x.id === id); if (!p) return;
   const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency}`);
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${qrText}`;
   const win = window.open('', '_blank');
-  win.document.write(`
-    <html dir="rtl"><head><title>ملصق ${p.name}</title>
-    <style>body{font-family:Arial;text-align:center;padding:20px}h2{margin:5px 0}p{margin:5px 0;color:#555}img{width:200px;height:200px;margin:10px}</style>
-    </head><body>
-      <h2>${esc(p.name)}</h2>
-      <p>${fmtMoney(p.price)}</p>
-      <img src="${qrUrl}" onload="window.print()">
-      <p style="font-size:12px">${esc(DB.settings.storeName)}</p>
-    </body></html>
-  `);
+  win.document.write(`<html dir="rtl"><head><title>ملصق ${p.name}</title><style>body{font-family:Arial;text-align:center;padding:20px}h2{margin:5px 0}p{margin:5px 0;color:#555}img{width:200px;height:200px;margin:10px}</style></head><body><h2>${esc(p.name)}</h2><p>${fmtMoney(p.price)}</p><img src="${qrUrl}" onload="window.print()"><p style="font-size:12px">${esc(DB.settings.storeName)}</p></body></html>`);
   win.document.close();
-                                                                                 }
-  // ========== NAVIGATION ==========
+}
+
+// ========== NAVIGATION ==========
 function showStore() {
-  closeAdmin();
-  document.getElementById('navStore').classList.add('active');
-  document.getElementById('navAdmin').classList.remove('active');
-  renderCategories();
-  renderProducts();
+  closeAdmin(); document.getElementById('navStore').classList.add('active'); document.getElementById('navAdmin').classList.remove('active');
+  renderCategories(); renderProducts();
 }
 
 // ========== INIT ==========
 loadDB();
 document.querySelector('header h1').textContent = '🛍️ ' + DB.settings.storeName;
-document.querySelector('header p').textContent = 'متجرك الشامل - كل اللي تحتاجه في مكان واحد';
-renderCategories();
-renderProducts();
-renderCart();
-document.getElementById('searchInput').oninput = (e) => {
-  searchQuery = e.target.value;
-  renderProducts();
-};
+renderCategories(); renderProducts(); renderCart();
+document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; renderProducts(); };
 
 // ========== SERVICE WORKER ==========
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(e => console.log('SW error:', e));
-  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(e => console.log('SW error:', e)); });
 }
 </script>
 </body>
