@@ -140,19 +140,12 @@ footer button span{font-size:1.3rem}
 </footer>
 
 <script>
-  // ========== DATA ==========
+ // ========== DATA ==========
 const STORAGE_KEY = 'souqna_v2';
 let DB = {
   products: [],
   categories: [],
-  settings: {
-    storeName: 'سوقنا',
-    currency: 'ج.م',
-    whatsapp: '201096267959',
-    shippingCost: 25,
-    freeShippingFrom: 300,
-    adminPass: 'admin123'
-  }
+  settings: { storeName: 'سوقنا', currency: 'ج.م', whatsapp: '201096267959', shippingCost: 25, freeShippingFrom: 300, adminPass: 'admin123' }
 };
 let cart = [];
 let activeCategory = 'all';
@@ -162,13 +155,8 @@ let isAdmin = false;
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }
 function loadDB() {
   const raw = localStorage.getItem(STORAGE_KEY);
-  if (raw) {
-    try {
-      DB = JSON.parse(raw);
-      if (!DB.categories) DB.categories = [];
-      if (!DB.settings.adminPass) DB.settings.adminPass = 'admin123';
-    } catch(e) { seedData(); }
-  } else { seedData(); }
+  if (raw) { try { DB = JSON.parse(raw); if (!DB.categories) DB.categories = []; if (!DB.settings.adminPass) DB.settings.adminPass = 'admin123'; } catch(e) { seedData(); } }
+  else { seedData(); }
 }
 function seedData() {
   DB.categories = ['سوبر ماركت', 'ملابس', 'أحذية', 'إكسسوارات', 'أدوات منزلية', 'إلكترونيات'];
@@ -316,7 +304,7 @@ function submitOrder() {
   msg += `\nالمجموع الفرعي: ${fmtMoney(subtotal)}\nالشحن: ${shipping === 0 ? 'مجاني 🎉' : fmtMoney(shipping)}\n*الإجمالي: ${fmtMoney(total)}*\n💳 *طريقة الدفع:* ${payLabel}\n\nشكراً لتسوقكم من ${DB.settings.storeName} 🌹`;
   window.open(`https://wa.me/${DB.settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
   cart = []; renderCart(); closeCart(); toast('✅ تم إرسال الطلب');
-
+  }
   // ========== ADMIN ==========
 function openAdmin() {
   if (!isAdmin) {
@@ -346,8 +334,6 @@ function adminTab(tab, btn) {
   if (tab === 'categories') renderAdminCategories();
   if (tab === 'settings') renderAdminSettings();
 }
-
-// ========== ADMIN: PRODUCTS ==========
 function renderAdminProducts() {
   document.getElementById('adminBody').innerHTML = `
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem">
@@ -457,8 +443,6 @@ function deleteProduct(id) {
 }
 function startAdminBarcodeScan() { openScanModal('scanAdminProduct', '📷 إضافة منتج بالباركود'); }
 function scanBarcodeForField(fieldId) { openScanModal('fillField_' + fieldId, '📷 مسح الباركود'); }
-
-// ========== ADMIN: CATEGORIES ==========
 function renderAdminCategories() {
   document.getElementById('adminBody').innerHTML = `
     <div class="form-group"><label>إضافة قسم جديد</label>
@@ -485,8 +469,6 @@ function deleteCategory(cat) {
   saveDB(); renderCategories(); renderProducts(); renderAdminCategories();
   toast('🗑️ تم حذف القسم');
 }
-
-// ========== ADMIN: SETTINGS ==========
 function renderAdminSettings() {
   const s = DB.settings;
   document.getElementById('adminBody').innerHTML = `
@@ -522,8 +504,6 @@ function resetAll() {
   if (!confirm('⚠️ سيتم حذف كل البيانات. متأكد؟')) return;
   localStorage.removeItem(STORAGE_KEY); location.reload();
 }
-
-// ========== BARCODE SCANNER ==========
 let scannerHandler = null;
 function openScanModal(callbackName, title) {
   document.getElementById('adminModal').classList.add('open');
@@ -554,8 +534,6 @@ function handleScanResult(code) {
     toast('✅ باركود: ' + code);
   }
 }
-
-// ========== QR CODE ==========
 function showQR(id) {
   const p = DB.products.find(x => x.id === id); if (!p) return;
   const qrText = encodeURIComponent(`${DB.settings.storeName} - ${p.name} - ${p.price} ${DB.settings.currency}`);
@@ -570,20 +548,14 @@ function printQR(id) {
   win.document.write(`<html dir="rtl"><head><title>ملصق ${p.name}</title><style>body{font-family:Arial;text-align:center;padding:20px}h2{margin:5px 0}p{margin:5px 0;color:#555}img{width:200px;height:200px;margin:10px}</style></head><body><h2>${esc(p.name)}</h2><p>${fmtMoney(p.price)}</p><img src="${qrUrl}" onload="window.print()"><p style="font-size:12px">${esc(DB.settings.storeName)}</p></body></html>`);
   win.document.close();
 }
-
-// ========== NAVIGATION ==========
 function showStore() {
   closeAdmin(); document.getElementById('navStore').classList.add('active'); document.getElementById('navAdmin').classList.remove('active');
   renderCategories(); renderProducts();
 }
-
-// ========== INIT ==========
 loadDB();
 document.querySelector('header h1').textContent = '🛍️ ' + DB.settings.storeName;
 renderCategories(); renderProducts(); renderCart();
 document.getElementById('searchInput').oninput = (e) => { searchQuery = e.target.value; renderProducts(); };
-
-// ========== SERVICE WORKER ==========
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(e => console.log('SW error:', e)); });
 }
